@@ -84,7 +84,11 @@ jobs:
           MAX_DAYS_PER_RUN: ${{ inputs.max_days || '10' }}
         run: node fetch-daily-from-dump.js
 
+      # 11/30に終了コード134(Nodeのメモリ不足で強制終了とみられる)で1回失敗したため、
+      # 使えるメモリの上限を既定(約4GB)から8GBに上げる(ランナーのメモリは16GB)
       - name: Build pages
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
         run: |
           node build.js
           node build-seiyuu.js
